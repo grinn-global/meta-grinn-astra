@@ -350,6 +350,11 @@
 		groups = "I2S1_DO2";
 		function = "pwm";
 	};
+
+	rpi_porta_pmux: rpi-porta-pmux {
+		groups = "I2S2_DI1";
+		function = "gpio";
+	};
 };
 
 &axi_mc0 {
@@ -833,11 +838,44 @@
 		function = "uart3";
 		drive-strength = <3>;
 	};
+
+	rpi_portb_pmux: rpi-portb-pmux {
+		groups = "SPI1_SS1n", "STS1_CLK", "STS1_SOP", "STS1_SD";
+		function = "gpio";
+	};
+};
+
+&porta {
+	pinctrl-0 = <&rpi_porta_pmux>;
+	pinctrl-names = "default";
+
+	gpio-line-names =
+		"", "", "", "", "", "", "", "40PIN_GPIO0",
+		"40PIN_GPIO5", "40PIN_GPIO1", "40PIN_GPIO18", "40PIN_GPIO22", "40PIN_GPIO17", "40PIN_GPIO27", "", "",
+		"", "", "40PIN_GPIO26", "40PIN_GPIO21", "40PIN_GPIO20", "40PIN_GPIO19", "", "",
+		"", "", "", "", "", "", "", "";
+};
+
+&portb {
+	pinctrl-0 = <&rpi_portb_pmux>;
+	pinctrl-names = "default";
+
+	gpio-line-names =
+		"", "", "", "", "40PIN_GPIO13", "40PIN_GPIO25", "40PIN_GPIO12", "40PIN_GPIO6",
+		"", "", "", "", "", "", "40PIN_GPIO2", "40PIN_GPIO3",
+		"", "", "", "", "", "40PIN_GPIO4", "", "",
+		"", "", "", "", "", "", "", "";
 };
 
 &portd {
-	pinctrl-0 = <&levelshift_pmux>;
+	pinctrl-0 = <&levelshift_pmux>, <&rpi_portd_pmux>;
 	pinctrl-names = "default";
+
+	gpio-line-names =
+		"", "", "", "", "", "", "", "",
+		"", "", "", "40PIN_GPIO11", "40PIN_GPIO9", "40PIN_GPIO10", "40PIN_GPIO16", "",
+		"40PIN_GPIO7", "40PIN_GPIO8", "40PIN_GPIO15", "40PIN_GPIO14", "", "", "", "",
+		"", "", "", "", "", "", "", "";
 
 	levelshift_en {
 		gpio-hog;
@@ -903,6 +941,11 @@
 
 		gmac_gpio_pmux: gmac_gpio_pmux {
 		groups = "SM_TDO";
+		function = "gpio";
+	};
+
+	rpi_portd_pmux: rpi-portd-pmux {
+		groups = "SM_SPI2_SS1n";
 		function = "gpio";
 	};
 
