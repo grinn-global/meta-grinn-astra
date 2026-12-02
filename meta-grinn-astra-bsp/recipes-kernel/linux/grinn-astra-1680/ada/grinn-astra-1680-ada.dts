@@ -823,6 +823,11 @@
 		drive-strength = <7>;
 	};
 
+	pwm3_pmux: pwm3-pmux {
+		groups = "STS1_VALD";
+		function = "pwm";
+	};
+
 	uart3_pmux: uart3-pmux {
 		groups = "STS0_CLK", "STS0_SOP", "STS0_SD", "STS0_VALD";
 		function = "uart3";
@@ -843,7 +848,7 @@
 
 &pwm0 {
 	status = "okay";
-	pinctrl-0 = <&pwm2_pmux>;
+	pinctrl-0 = <&pwm2_pmux>, <&pwm3_pmux>;
 	pinctrl-names = "default";
 };
 
