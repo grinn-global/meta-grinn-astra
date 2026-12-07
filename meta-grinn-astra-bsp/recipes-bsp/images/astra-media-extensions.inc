@@ -1,5 +1,6 @@
 IMAGE_INSTALL:append = " \
 	gstreamer1.0-python \
+	packagegroup-core-full-cmdline-utils \
 	python3-modules \
 	python3-pip \
 	python3-venv \
