@@ -23,10 +23,36 @@
  * TO ANY PARTY SHALL NOT EXCEED ONE HUNDRED U.S. DOLLARS.
  */
 
-#include <dt-bindings/gpio/gpio.h>
+/*
+ * OV5647 (2-lane RAW10) on the SL261x CSI-2 receiver and ISP.
+ *
+ * Required:
+ *   CAM_I2C		label of the I2C bus routed to the connector
+ *   CAM_POWER_EN_GPIO	GPIO controller and line of the module power
+ *			enable, without flags (high = on)
+ *
+ * Optional:
+ *   CAM_ROTATION	mounting rotation in degrees (default 0)
+ *   CAM_ORIENTATION	0 front, 1 back, 2 external (default 2)
+ */
 
-/dts-v1/;
-/plugin/;
+#ifndef CAM_I2C
+#error "CAM_I2C must be defined by the carrier board"
+#endif
+
+#ifndef CAM_POWER_EN_GPIO
+#error "CAM_POWER_EN_GPIO must be defined by the carrier board"
+#endif
+
+#ifndef CAM_ROTATION
+#define CAM_ROTATION		0
+#endif
+
+#ifndef CAM_ORIENTATION
+#define CAM_ORIENTATION		2
+#endif
+
+#include <dt-bindings/gpio/gpio.h>
 
 &camera_video {
 	status = "okay";
@@ -40,17 +66,18 @@
 	remote-endpoint = <&cam_endpoint>;
 };
 
-&i2c2 {
+&CAM_I2C {
 	cam_node: ov5647@36 {
 		compatible = "ovti,ov5647";
 		reg = <0x36>;
 		status = "okay";
 
-		pwdn-gpios = <&porta 5 GPIO_ACTIVE_LOW>;
+		/* Module power enable is high-active, pwdn is its inverse */
+		pwdn-gpios = <CAM_POWER_EN_GPIO GPIO_ACTIVE_LOW>;
 		clocks = <&osc>;
 
-		rotation = <0>;
-		orientation = <2>;
+		rotation = <CAM_ROTATION>;
+		orientation = <CAM_ORIENTATION>;
 
 		port {
 			cam_endpoint: endpoint {

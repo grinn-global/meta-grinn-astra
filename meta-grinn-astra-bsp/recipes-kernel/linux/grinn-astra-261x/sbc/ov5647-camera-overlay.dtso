@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
+/*
+ * OV5647 camera on the Grinn AstraSBC-261x camera connector.
+ *
+ * Copyright (C) 2026 Grinn sp. z o.o.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "grinn-astra-261x-sbc-camera.h"
+#include "grinn-astra-261x-camera-ov5647.dtsi"

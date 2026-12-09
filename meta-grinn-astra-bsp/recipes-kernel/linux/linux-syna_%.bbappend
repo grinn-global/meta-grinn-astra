@@ -47,6 +47,10 @@ SRC_URI:append:grinn-astra-2619-som = " \
 	file://grinn-astra-2619-som.dtsi;subdir=${DT_DIR} \
 "
 
+SRC_URI:append:grinn-astra-261x-som = " \
+	file://grinn-astra-261x-camera-ov5647.dtsi;subdir=${DT_DIR} \
+"
+
 SRC_URI:append:grinn-astra-2619-som-usb = " \
 	file://grinn-astra-2619-som.dtsi;subdir=${DT_DIR} \
 "
@@ -63,6 +67,7 @@ GRINN_ASTRA_2619_SBC_COMMON_FILES = " \
 	file://gpio-keys.cfg \
 	file://gpio-led.cfg \
 	file://gpio-m2-expander.cfg \
+	file://grinn-astra-261x-sbc-camera.h;subdir=${DT_DIR} \
 	file://grinn-astra-261x-sbc.dtsi;subdir=${DT_DIR} \
 	file://ov5647-camera-overlay.dtso;subdir=${DT_DIR} \
 	file://spi.cfg \
