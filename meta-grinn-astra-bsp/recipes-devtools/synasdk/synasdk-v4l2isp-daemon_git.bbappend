@@ -4,6 +4,7 @@ SRC_URI:append:grinn-astra-1680-platform = " \
 	file://isp_media_server.sh \
 	file://isp-cameras/ov5647.conf \
 	file://isp-cameras/ov5647-480p.conf \
+	file://isp-cameras/imx477.conf \
 "
 
 GRINN_ISP_CAM0 ?= "none"
