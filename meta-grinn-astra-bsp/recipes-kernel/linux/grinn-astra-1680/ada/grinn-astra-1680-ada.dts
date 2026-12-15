@@ -945,15 +945,21 @@
 	};
 
 	rpi_portd_pmux: rpi-portd-pmux {
-		groups = "SM_SPI2_SS1n";
+		groups = "SM_SPI2_SS3n";
 		function = "gpio";
 	};
 
-	uart2_pmux: uart2-pmux {
-		groups = "SM_SPI2_SS2n", "SM_SPI2_SS3n", "SM_SPI2_SDI", "SM_SPI2_SDO";
-		function = "uart2";
-		drive-strength = <3>;
+	spi0_pmux: spi0-pmux {
+		groups = "SM_SPI2_SS0n", "SM_SPI2_SS1n", "SM_SPI2_SDO", "SM_SPI2_SDI",
+			 "SM_SPI2_SCLK";
+		function = "spi2";
 	};
+};
+
+&spi0 {
+	status = "okay";
+	pinctrl-0 = <&spi0_pmux>;
+	pinctrl-names = "default";
 };
 
 &tsp {
@@ -962,12 +968,6 @@
 
 &uart0 {
 	status = "okay";
-};
-
-&uart2 {
-	status = "okay";
-	pinctrl-0 = <&uart2_pmux>;
-	pinctrl-names = "default";
 };
 
 &uart3 {

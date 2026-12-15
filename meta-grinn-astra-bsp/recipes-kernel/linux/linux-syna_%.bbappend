@@ -30,6 +30,7 @@ SRC_URI:append:grinn-astra-1680-som = " \
 
 SRC_URI:append:grinn-astra-1680-ada = " \
 	file://eth.cfg \
+	file://spi.cfg \
 "
 
 SRC_URI:append:grinn-astra-1680-sbc = " \
